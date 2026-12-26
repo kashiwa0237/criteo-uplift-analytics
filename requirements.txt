@@ -1,0 +1,23 @@
+# Core Data & SQL Pipeline
+duckdb>=1.1.0
+pandas>=2.2.0
+numpy>=1.26.0
+pyarrow>=16.0.0
+pymysql>=1.1.0
+cryptography>=42.0.0
+
+# A/B Testing & Econometric Causal Inference
+scipy>=1.13.0
+statsmodels>=0.14.0
+
+# Machine Learning, Uplift Modeling & Explainability
+scikit-learn>=1.5.0
+scikit-uplift>=0.5.1
+shap>=0.46.0
+
+# Publication-Grade Visualization
+matplotlib>=3.9.0
+seaborn>=0.13.0
+
+# Deep Counterfactual Networks
+torch>=2.5.0

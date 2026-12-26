@@ -1,0 +1,32 @@
+# Python caches & local virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Personal Chinese study archive (kept locally on D: drive, excluded from GitHub)
+study_archive_cn/
+
+# Large raw & intermediate datasets (exceed GitHub 100MB file limit)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.duckdb
+*.duckdb.wal
+
+# Model binaries & large row-level prediction caches (keep lightweight CSV tables & PNG figures)
+outputs/models/*
+!outputs/models/.gitkeep
+outputs/tables/*.parquet
+*.joblib
+*.pkl
+*.pt
+*.pth
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
