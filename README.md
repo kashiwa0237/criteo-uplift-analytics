@@ -4,6 +4,8 @@
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-1B365D?style=flat-square)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Counterfactual_DL-D1495B?style=flat-square)
 ![CausalML](https://img.shields.io/badge/Causal_ML-scikit--uplift_%7C_X--Learner-2A9D8F?style=flat-square)
+![License: MIT](https://img.shields.io/badge/Code_License-MIT-64748B?style=flat-square)
+![Data License](https://img.shields.io/badge/Data_License-CC_BY--NC--SA_4.0-E09F3E?style=flat-square)
 
 An end-to-end advertising incrementality and uplift modeling portfolio built on the **Criteo Uplift Prediction Dataset (v2.1)** (`13.98M` randomized trial observations). The project integrates **out-of-core DuckDB sampling**, a **4-layer MySQL 8.0 analytical warehouse**, **econometric A/B testing (SRM, SMD, 2SLS LATE, CUPED, HTE)**, **Random Forest + TreeSHAP**, **causal meta-learners (S/T/ClassTransform/X-Learner)**, and **PyTorch multi-task counterfactual neural networks (TARNet & DragonNet)**—culminating in an actionable marketing budget ROI simulation.
 
@@ -126,3 +128,44 @@ Simulating budget reach constraints with the champion `RF_X_Learner` shows a cle
 3. Run `notebooks/01_eda_and_stratified_sampling.ipynb` to audit the full dataset and export the 5% sample.
 4. Execute `sql/01_raw_load.sql` through `sql/04_exploratory_data_analysis.sql` in MySQL 8.0.
 5. Run `notebooks/02` through `notebooks/06` sequentially to reproduce all econometric tests, models, and 300-DPI figures.
+
+---
+
+## Dataset Source, License & Citation
+
+- **Dataset**: [Criteo Uplift Prediction Dataset (v2.1)](https://ailab.criteo.com/criteo-uplift-prediction-dataset/), released by **Criteo AI Lab**.
+- **Dataset License**: Governed by the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/))** for non-commercial research and educational use.
+- **Data Hosting Notice**: To comply with the dataset license and GitHub file size limits, **raw and intermediate datasets are not hosted in this repository**. Only reproducible SQL/Python code, aggregated summary tables, and visualizations are included.
+
+If you use this dataset or reproduce this benchmark, please cite the original Criteo AI Lab paper:
+
+```bibtex
+@inproceedings{Diemert2018,
+  author    = {Diemert, Eustache and Betlei, Artem and Renaudin, Christophe and Amini, Massih-Reza},
+  title     = {A Large Scale Benchmark for Uplift Modeling},
+  booktitle = {Proceedings of the AdKDD and TargetAd Workshop, KDD, London, United Kingdom, August 20, 2018},
+  publisher = {ACM},
+  year      = {2018}
+}
+```
+
+---
+
+## References & Acknowledgments
+
+### Academic Literature
+- **Criteo Benchmark**: Diemert, E., Betlei, A., Renaudin, C., & Amini, M.-R. (2018). *A Large Scale Benchmark for Uplift Modeling*. AdKDD / KDD.
+- **CUPED Variance Reduction**: Deng, A., Xu, Y., Kohavi, R., & Walker, T. (2013). *Improving the Sensitivity of Online Controlled Experiments by Utilizing Pre-Experiment Data*. WSDM.
+- **X-Learner Meta-Learner**: Künzel, S. R., Sekhon, J. S., Bickel, P. J., & Yu, B. (2019). *Metalearners for estimating heterogeneous treatment effects using machine learning*. PNAS, 116(10), 4156–4165.
+- **TARNet**: Shalit, U., Johansson, F. D., & Sontag, D. (2017). *Estimating individual treatment effect: generalization bounds and algorithms*. ICML.
+- **DragonNet**: Shi, C., Blei, D., & Veitch, V. (2019). *Adapting Neural Networks for the Estimation of Treatment Effects*. NeurIPS.
+
+### Open-Source Ecosystem
+Built with [DuckDB](https://duckdb.org/), [MySQL 8.0](https://www.mysql.com/), [Statsmodels](https://www.statsmodels.org/), [Scikit-learn](https://scikit-learn.org/), [scikit-uplift](https://github.com/maks-sh/scikit-uplift), [SHAP](https://github.com/shap/shap), and [PyTorch](https://pytorch.org/).
+
+---
+
+## License
+
+- **Code & Documentation**: Released under the [MIT License](LICENSE).
+- **Dataset**: Copyright © Criteo AI Lab, distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
